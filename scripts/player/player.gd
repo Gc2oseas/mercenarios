@@ -31,6 +31,9 @@ func _ready() -> void:
 	camera = get_node_or_null("CameraPivot/Camera3D")
 	weapon = get_node_or_null("CameraPivot/WeaponMount/Weapon")
 	anim_player = _find_anim_player(self)
+	# garantizar grupos (el HUD los usa para localizar al jugador local)
+	add_to_group("local_player")
+	add_to_group("players")
 	if camera:
 		camera.current = true
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
@@ -108,8 +111,8 @@ func _physics_process(delta: float) -> void:
 	# recarga (R)
 	if weapon and Input.is_action_just_pressed("reload"):
 		weapon.reload()
-	# disparo (click izquierdo)
-	if weapon and (Input.is_action_pressed("fire") or Input.is_action_pressed("aim")):
+	# disparo SOLO con click izquierdo; el click derecho solo apunta (ADS)
+	if weapon and Input.is_action_pressed("fire"):
 		var origin := camera.global_position if camera else global_position
 		var shot_dir := -camera.global_transform.basis.z if camera else -global_transform.basis.z
 		weapon.try_fire(origin, shot_dir)

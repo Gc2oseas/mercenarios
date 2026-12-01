@@ -1,0 +1,22 @@
+# Godot
+.godot/
+.import/
+export.cfg
+export_presets.cfg
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+*.code-workspace
+
+# Fuentes crudas y binarios no necesarios para revisar/jugar (~3.4 GB)
+recursosab/
+assets/source_original/
+Godot_v4.7.2-stable_win64.exe/
+
+# Herramientas de agente (no forman parte del juego)
+.agents/
+skills-lock.json

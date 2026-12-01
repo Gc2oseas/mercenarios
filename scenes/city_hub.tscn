@@ -1,0 +1,81 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/shop.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="2"]
+
+[node name="CityHub" type="Node3D"]
+
+[node name="Player" parent="." instance=ExtResource("2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+
+[node name="ShopUI" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+
+[node name="VBox" type="VBoxContainer" parent="ShopUI"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -150.0
+offset_top = -120.0
+offset_right = 150.0
+offset_bottom = 120.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Title" type="Label" parent="ShopUI/VBox"]
+layout_mode = 2
+text = "CIUDAD - MERCADO"
+horizontal_alignment = 1
+
+[node name="MoneyLabel" type="Label" parent="ShopUI/VBox"]
+layout_mode = 2
+text = "Dinero: $0"
+
+[node name="MetalLabel" type="Label" parent="ShopUI/VBox"]
+layout_mode = 2
+text = "Metal: 0"
+
+[node name="ClothLabel" type="Label" parent="ShopUI/VBox"]
+layout_mode = 2
+text = "Tela: 0"
+
+[node name="MedsLabel" type="Label" parent="ShopUI/VBox"]
+layout_mode = 2
+text = "Medicina: 0"
+
+[node name="SellMetal" type="Button" parent="ShopUI/VBox"]
+layout_mode = 2
+text = "Vender 10 Metal"
+
+[node name="SellCloth" type="Button" parent="ShopUI/VBox"]
+layout_mode = 2
+text = "Vender 10 Tela"
+
+[node name="SellMeds" type="Button" parent="ShopUI/VBox"]
+layout_mode = 2
+text = "Vender 10 Medicina"
+
+[node name="BuyRifle" type="Button" parent="ShopUI/VBox"]
+layout_mode = 2
+text = "Comprar Rifle ($300)"
+
+[node name="BuyRPG" type="Button" parent="ShopUI/VBox"]
+layout_mode = 2
+text = "Comprar RPG ($800)"
+
+[node name="BuyTicket" type="Button" parent="ShopUI/VBox"]
+layout_mode = 2
+text = "Comprar Ticket Avion ($500)"
+
+[node name="BackButton" type="Button" parent="ShopUI/VBox"]
+layout_mode = 2
+text = "Volver al Menu"

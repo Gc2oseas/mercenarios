@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/weapons/weapon.gd" id="1"]
+[ext_resource type="PackedScene" path="res://assets/models/shotgun.glb" id="2"]
+
+[node name="Weapon" type="Node3D"]
+script = ExtResource("1")
+weapon_type = 1
+damage = 12.0
+fire_rate = 0.8
+mag_size = 8
+range_m = 40.0
+
+[node name="Model" parent="." instance=ExtResource("2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
